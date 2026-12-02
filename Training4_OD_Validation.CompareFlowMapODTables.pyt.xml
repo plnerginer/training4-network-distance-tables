@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<metadata>
+  <tool name="CompareFlowMapODTables" displayname="Compare FlowMap and ArcGIS OD Tables" toolboxalias="training4odvalidation">
+    <summary>Compare saved Training 4 OD travel times between the two systems by ordered postal-code pairs, without rerunning the solver.</summary>
+    <parameters>
+      <param name="reference_zip" displayname="FlowMap Reference ZIP" direction="Input">
+        <dialogReference>Choose the original Training 4 FlowMap results ZIP. It contains PC4_0601.dbf and the five .010, .012, .014 and .015 matrix sets. The ZIP can have an enclosing folder.</dialogReference>
+        <pythonReference>Choose the original Training 4 FlowMap results ZIP. It contains PC4_0601.dbf and the five .010, .012, .014 and .015 matrix sets. The ZIP can have an enclosing folder.</pythonReference>
+      </param>
+      <param name="arcgis_gdb" displayname="ArcGIS Output Geodatabase" direction="Input">
+        <dialogReference>Choose the file geodatabase containing the five result tables from Run All Time-Based Travel Modes.</dialogReference>
+        <pythonReference>Choose the file geodatabase containing the five result tables from Run All Time-Based Travel Modes.</pythonReference>
+      </param>
+      <param name="batch_prefix" displayname="Batch Table Prefix" direction="Input">
+        <dialogReference>Use the same prefix used in Create Network Distance Table, for example T4_Batch. Current in FlowMap is Original in ArcGIS Pro.</dialogReference>
+        <pythonReference>Use the same prefix used in Create Network Distance Table, for example T4_Batch. Current in FlowMap is Original in ArcGIS Pro.</pythonReference>
+      </param>
+      <param name="tolerance" displayname="Absolute Difference Tolerance (seconds)" direction="Input">
+        <dialogReference>Size of the difference considered outside tolerance. For example, 0.01 seconds flags differences greater than one hundredth of a second. Exact differences are still calculated.</dialogReference>
+        <pythonReference>Size of the difference considered outside tolerance. For example, 0.01 seconds flags differences greater than one hundredth of a second. Exact differences are still calculated.</pythonReference>
+      </param>
+      <param name="report_folder" displayname="Report Folder" direction="Input">
+        <dialogReference>Choose a folder for the small ZIP with the comparison summaries and the largest OD differences. The input tables and archive are unchanged.</dialogReference>
+        <pythonReference>Choose a folder for the small ZIP with the comparison summaries and the largest OD differences. The input tables and archive are unchanged.</pythonReference>
+      </param>
+      <param name="report_zip" displayname="Comparison Report ZIP" direction="Output">
+        <dialogReference>Contains one statistics row per scenario and up to 25 of the largest differences per scenario.</dialogReference>
+        <pythonReference>Contains one statistics row per scenario and up to 25 of the largest differences per scenario.</pythonReference>
+      </param>
+    </parameters>
+  </tool>
+</metadata>

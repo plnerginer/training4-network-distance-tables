@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<metadata>
+  <tool name="CreateNetworkDistanceTable" displayname="Create Network Distance Table" toolboxalias="training4distancev2">
+    <summary>Calculate travel times between all ordered origin and destination pairs. Choose the routing mode and connection assumptions, then inspect the network, connection and final times separately in the output table.</summary>
+    <parameters>
+      <param name="in_network" displayname="Input Network Dataset" direction="Input">
+        <dialogReference>Choose the same local network dataset you used in Calculate Locations. The selected network provides the available travel modes and directional road costs.</dialogReference>
+        <pythonReference>Choose the same local network dataset you used in Calculate Locations. The selected network provides the available travel modes and directional road costs.</pythonReference>
+      </param>
+      <param name="in_origins" displayname="Input Origins" direction="Input">
+        <dialogReference>Choose the prepared point layer for trip starts. The points must already have saved road locations and a distance to the network. For Training 4, choose T4_PC4_Centres.</dialogReference>
+        <pythonReference>Choose the prepared point layer for trip starts. The points must already have saved road locations and a distance to the network. For Training 4, choose T4_PC4_Centres.</pythonReference>
+      </param>
+      <param name="origin_id" displayname="Origin ID Field" direction="Input">
+        <dialogReference>Choose the field that uniquely identifies each origin. For Training 4, use LABEL, the postal-zone code.</dialogReference>
+        <pythonReference>Choose the field that uniquely identifies each origin. For Training 4, use LABEL, the postal-zone code.</pythonReference>
+      </param>
+      <param name="in_destinations" displayname="Input Destinations" direction="Input">
+        <dialogReference>Choose the prepared point layer for trip ends. Use T4_PC4_Centres again to calculate travel times between all postal centres.</dialogReference>
+        <pythonReference>Choose the prepared point layer for trip ends. Use T4_PC4_Centres again to calculate travel times between all postal centres.</pythonReference>
+      </param>
+      <param name="destination_id" displayname="Destination ID Field" direction="Input">
+        <dialogReference>Choose the field that uniquely identifies each destination. For Training 4, use LABEL.</dialogReference>
+        <pythonReference>Choose the field that uniquely identifies each destination. For Training 4, use LABEL.</pythonReference>
+      </param>
+      <param name="all_modes" displayname="Run All Time-Based Travel Modes" direction="Input">
+        <dialogReference>Check to run all saved time-based modes supported by the selected network. The same connection settings and minimum time apply to each mode. The tool lists the modes in Messages and writes a separate table and summary for each. Leave unchecked to test one mode first.</dialogReference>
+        <pythonReference>Check to run all saved time-based modes supported by the selected network. The same connection settings and minimum time apply to each mode. The tool lists the modes in Messages and writes a separate table and summary for each. Leave unchecked to test one mode first.</pythonReference>
+      </param>
+      <param name="travel_mode" displayname="Travel Mode" direction="Input">
+        <dialogReference>The mode sets which travel time is minimized and which network restrictions apply. Choose Original for the current network, or choose an alternative to test its road scenario. Network Dataset Properties shows the mode settings. This choice is disabled when Run All Time-Based Travel Modes is checked.</dialogReference>
+        <pythonReference>The mode sets which travel time is minimized and which network restrictions apply. Choose Original for the current network, or choose an alternative to test its road scenario. Network Dataset Properties shows the mode settings. This choice is disabled when Run All Time-Based Travel Modes is checked.</pythonReference>
+      </param>
+      <param name="feed_speed" displayname="Network Connection Speed (km/h)" direction="Input">
+        <dialogReference>Assumed speed between each input point and its saved road location. FlowMap calls this short off-network segment a feed link. Use 35 km/h to reproduce the Training 4 setup. Choose another positive speed when the exercise specifies a different connection assumption. This does not change speeds on the roads.</dialogReference>
+        <pythonReference>Assumed speed between each input point and its saved road location. FlowMap calls this short off-network segment a feed link. Use 35 km/h to reproduce the Training 4 setup. Choose another positive speed when the exercise specifies a different connection assumption. This does not change speeds on the roads.</pythonReference>
+      </param>
+      <param name="detour_factor" displayname="Connection Distance Multiplier" direction="Input">
+        <dialogReference>Multiplies the measured point-to-road distance before it is converted to time. This is the Feed-Link Detour Factor in FlowMap. Choose 1.0 to use the measured distance, as in Training 4. Choose 1.2 if you assume the connection is 20 percent longer. Use a value of 1.0 or more.</dialogReference>
+        <pythonReference>Multiplies the measured point-to-road distance before it is converted to time. This is the Feed-Link Detour Factor in FlowMap. Choose 1.0 to use the measured distance, as in Training 4. Choose 1.2 if you assume the connection is 20 percent longer. Use a value of 1.0 or more.</pythonReference>
+      </param>
+      <param name="minimum_time" displayname="Minimum Travel Time (seconds)" direction="Input">
+        <dialogReference>Sets a lower bound for the final journey time after adding both road connections. Enter 120 to match the Training 4 setup, or 0 for no positive lower bound. This is a minimum, not a time added to every trip.</dialogReference>
+        <pythonReference>Sets a lower bound for the final journey time after adding both road connections. Enter 120 to match the Training 4 setup, or 0 for no positive lower bound. This is a minimum, not a time added to every trip.</pythonReference>
+      </param>
+      <param name="intrazonal" displayname="Use Minimum Time for Same-Zone Trips" direction="Input">
+        <dialogReference>Check to set the final time for a trip that starts and ends at the same postal centre to exactly the selected minimum. Use this for the Training 4 reference run. Both inputs must be the same point dataset and use the same ID field. If unchecked, the usual network-plus-connections calculation and minimum apply to these trips too.</dialogReference>
+        <pythonReference>Check to set the final time for a trip that starts and ends at the same postal centre to exactly the selected minimum. Use this for the Training 4 reference run. Both inputs must be the same point dataset and use the same ID field. If unchecked, the usual network-plus-connections calculation and minimum apply to these trips too.</pythonReference>
+      </param>
+      <param name="out_gdb" displayname="Output File Geodatabase" direction="Input">
+        <dialogReference>Choose an existing file geodatabase where you want the new tables and summaries saved. For this exercise, use Training4_ArcGISPro.gdb.</dialogReference>
+        <pythonReference>Choose an existing file geodatabase where you want the new tables and summaries saved. For this exercise, use Training4_ArcGISPro.gdb.</pythonReference>
+      </param>
+      <param name="out_name" displayname="Output Table Name or Prefix" direction="Input">
+        <dialogReference>For one mode, enter the exact table name, such as DistanceTable_Current. With all modes, enter a shared prefix, such as DistanceTable. The mode name is added to each table name. Existing tables are not overwritten.</dialogReference>
+        <pythonReference>For one mode, enter the exact table name, such as DistanceTable_Current. With all modes, enter a shared prefix, such as DistanceTable. The mode name is added to each table name. Existing tables are not overwritten.</pythonReference>
+      </param>
+      <param name="out_distance_tables" displayname="Output Distance Tables" direction="Output">
+        <dialogReference>One table per run mode. NET_SEC is the network time, O_FEED_SEC and D_FEED_SEC are the connection times, RAW_SEC is their sum, and TIME_SEC is the final time after applying the selected rule.</dialogReference>
+        <pythonReference>One table per run mode. NET_SEC is the network time, O_FEED_SEC and D_FEED_SEC are the connection times, RAW_SEC is their sum, and TIME_SEC is the final time after applying the selected rule.</pythonReference>
+      </param>
+      <param name="out_summaries" displayname="Output Run Summaries" direction="Output">
+        <dialogReference>One summary per run mode, with the settings used, the number of OD pairs and the travel-time statistics.</dialogReference>
+        <pythonReference>One summary per run mode, with the settings used, the number of OD pairs and the travel-time statistics.</pythonReference>
+      </param>
+    </parameters>
+  </tool>
+</metadata>

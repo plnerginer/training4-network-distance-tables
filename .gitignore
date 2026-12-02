@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.aprx
+*.gdb/
+*.sde
+*.lock
+*.lyrx
+.env
